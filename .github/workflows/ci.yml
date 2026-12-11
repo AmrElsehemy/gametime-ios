@@ -28,4 +28,10 @@ jobs:
             -scheme GameTimeExperience \
             -destination "generic/platform=iOS Simulator" \
             build
-
+      - name: Build Game Center adapter for iOS
+        # The GameKit adapter is iOS-only, so macOS tests do not compile it.
+        run: |
+          xcodebuild \
+            -scheme GameTimeGameCenter \
+            -destination "generic/platform=iOS Simulator" \
+            build
